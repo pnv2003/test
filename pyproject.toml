@@ -1,0 +1,20 @@
+
+[project]
+name = "myproject"
+requires-python = ">=3.11"
+version = "0.1.0"
+dependencies = [
+    "requests>=2.32.5",
+    "wrapt>=2.0.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.poe.tasks]
+run = "python src/app.py"
+test = "pytest -q"
